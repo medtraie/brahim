@@ -66,7 +66,18 @@ export const seedData: LocalDB = {
       vehicle: 'A-12345'
     }
   ],
-  sales: [],
+  sales: [
+    {
+      id: 'sale-1',
+      number: 'VTE-2024-0001',
+      date: '2024-08-06',
+      clientId: 'cli-1',
+      status: 'validated',
+      paymentType: 'cash',
+      total: 3500,
+      lines: [{ productId: 'prd-1', qty: 5, unitPrice: 120, discount: 0, tva: 20 }]
+    }
+  ],
   invoices: [
     {
       id: 'fac-1',
@@ -77,7 +88,9 @@ export const seedData: LocalDB = {
       status: 'partial'
     }
   ],
-  payments: [],
+  payments: [
+    { id: 'pay-1', date: '2024-08-06', clientId: 'cli-1', amount: 500, method: 'CASH' }
+  ],
   recettes: [
     {
       id: 'cash-1',
@@ -102,8 +115,19 @@ export const seedData: LocalDB = {
       note: 'Frais carburant'
     }
   ],
-  stockMovements: [],
-  alerts: [],
+  stockMovements: [
+    { id: 'mov-1', date: '2024-08-01', type: 'PURCHASE_IN', productId: 'prd-1', qty: 20, reference: 'BA-2024-0001' },
+    { id: 'mov-2', date: '2024-08-05', type: 'DELIVERY_OUT', productId: 'prd-1', qty: 5, reference: 'BL-2024-0001' }
+  ],
+  alerts: [
+    {
+      id: 'alert-1',
+      date: '2024-08-06',
+      type: 'stock',
+      message: 'Stock faible sur Huile 5L',
+      status: 'new'
+    }
+  ],
   settings: {
     companyName: 'GST Market',
     address: 'Casablanca, Maroc',
@@ -132,6 +156,8 @@ export const seedData: LocalDB = {
       pos: false
     }
   },
-  users: [],
-  auditLogs: []
+  users: [{ id: 'user-1', name: 'Admin', role: 'admin' }],
+  auditLogs: [
+    { id: 'log-1', date: '2024-08-06', action: 'VALIDATE_SALE', reference: 'VTE-2024-0001' }
+  ]
 };

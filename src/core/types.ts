@@ -69,6 +69,25 @@ export interface Purchase {
   paymentStatus: 'paid' | 'partial' | 'unpaid';
 }
 
+export interface SaleLine {
+  productId: string;
+  qty: number;
+  unitPrice: number;
+  discount: number;
+  tva: number;
+}
+
+export interface Sale {
+  id: string;
+  number: string;
+  date: string;
+  clientId: string;
+  status: 'draft' | 'validated' | 'cancelled';
+  paymentType: 'cash' | 'credit';
+  total: number;
+  lines: SaleLine[];
+}
+
 export interface DeliveryLine {
   productId: string;
   qty: number;
@@ -95,6 +114,14 @@ export interface Invoice {
   status: 'paid' | 'partial' | 'unpaid';
 }
 
+export interface Payment {
+  id: string;
+  date: string;
+  clientId: string;
+  amount: number;
+  method: 'CASH' | 'CHEQUE' | 'VIREMENT';
+}
+
 export interface CashEntry {
   id: string;
   dateTime: string;
@@ -105,6 +132,36 @@ export interface CashEntry {
   referenceType?: 'SALE' | 'INVOICE' | 'PAYMENT' | null;
   referenceId?: string;
   note?: string;
+}
+
+export interface StockMovement {
+  id: string;
+  date: string;
+  type: 'PURCHASE_IN' | 'DELIVERY_OUT' | 'ADJUSTMENT';
+  productId: string;
+  qty: number;
+  reference?: string;
+}
+
+export interface Alert {
+  id: string;
+  date: string;
+  type: 'stock' | 'client' | 'system';
+  message: string;
+  status: 'new' | 'read';
+}
+
+export interface User {
+  id: string;
+  name: string;
+  role: 'admin' | 'manager' | 'viewer';
+}
+
+export interface AuditLog {
+  id: string;
+  date: string;
+  action: string;
+  reference: string;
 }
 
 export interface Settings {
@@ -125,13 +182,13 @@ export interface LocalDB {
   categories: Category[];
   purchases: Purchase[];
   deliveries: Delivery[];
-  sales: unknown[];
+  sales: Sale[];
   invoices: Invoice[];
-  payments: unknown[];
+  payments: Payment[];
   recettes: CashEntry[];
-  stockMovements: unknown[];
-  alerts: unknown[];
+  stockMovements: StockMovement[];
+  alerts: Alert[];
   settings: Settings;
-  users: unknown[];
-  auditLogs: unknown[];
+  users: User[];
+  auditLogs: AuditLog[];
 }
